@@ -4,6 +4,7 @@ using System.Linq;
 using Pathoschild.Stardew.LookupAnything.Framework.Fields;
 using Pathoschild.Stardew.LookupAnything.Framework.Models;
 using StardewValley;
+using SObject = StardewValley.Object;
 using StardewValley.Objects;
 using Pathoschild.Stardew.LookupAnything.Framework.Constants;
 using static Pathoschild.Stardew.LookupAnything.Framework.Lookups.QueryPage;
