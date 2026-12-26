@@ -720,7 +720,7 @@ internal class DataParser
                                     Processing = MachineProcessingInfo.Read(machineData,outputRule,outputItem,mainOutputItem,
                                         fixedLiteral: outputItem.OutputMethod == null && outputItem.RandomItemId?.Count is not > 0
                                             && outputItem.ItemId is string literal && !literal.Any(char.IsWhiteSpace)
-                                            && (literal==result.Item.QualifiedItemId || literal==result.Item.ItemId),
+                                            && (literal==result.Item.QualifiedItemId || (result.Item is Item gameItem && literal==gameItem.ItemId)),
                                         candidate: outputRule.OutputItem.Count > 1 || itemQueryResults.Count > 1
                                             || outputItem.RandomItemId?.Count is > 0 || conditions?.Count is > 0,
                                         secondary: !ReferenceEquals(outputItem,mainOutputItem),
