@@ -7,7 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../LookupAnything/Framework/Lookups/Tiles/WaterSubject.cs;../LookupAnything/Framework/Models/FishData/*.cs" />
-    <Compile Include="../LookupAnything/Framework/Queries/FlavoredProducts.cs;../LookupAnything/Framework/Queries/RecipeQueries.cs;../LookupAnything/Framework/Models/RecipeType.cs" />
+    <Compile Include="../LookupAnything/Framework/Queries/AcquisitionIndex.cs;../LookupAnything/Framework/Queries/FlavoredProducts.cs;../LookupAnything/Framework/Queries/RecipeQueries.cs;../LookupAnything/Framework/Models/RecipeType.cs" />
     <PackageReference Include="Lib.Harmony" Version="2.4.2" />
     <Compile Include="../LookupAnything/Components/DetailText.cs;../LookupAnything/Framework/FormattedText.cs;../LookupAnything/Framework/IFormattedText.cs" />
     <Compile Include="../Common/DataParsers/CropDataParser.cs;../LookupAnything/Framework/Queries/QueryMath.cs;../LookupAnything/Framework/Queries/QueryPage.cs;../LookupAnything/Framework/Touch/*.cs;../LookupAnything/Framework/ModConfig.cs;../LookupAnything/Framework/SubjectType.cs" />

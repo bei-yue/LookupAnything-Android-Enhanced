@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>1.55.0-android.8</Version>
+    <Version>1.55.0-android.9</Version>
     <EnableHarmony>true</EnableHarmony>
     <RootNamespace>Pathoschild.Stardew.LookupAnything</RootNamespace>
 

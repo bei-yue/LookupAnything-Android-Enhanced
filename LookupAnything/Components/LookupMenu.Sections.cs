@@ -38,6 +38,7 @@ internal partial class LookupMenu
         DetailGroup.Uncertain => L("特殊条件与未知规则","Special or unknown rules"),
         DetailGroup.Basics => L("基础信息","Overview"),
         DetailGroup.Status => L("当前状态","Status"),
+        DetailGroup.Acquisition => L("获取方式","Acquisition"),
         DetailGroup.Processing => L("加工品售价","Processed goods"),
         DetailGroup.Growth => L("种植与生长预测","Growth forecast"),
         DetailGroup.Harvest => L("产量与收益","Harvest and value"),

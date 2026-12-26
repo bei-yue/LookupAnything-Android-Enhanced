@@ -224,6 +224,9 @@ internal partial class ItemSubject : BaseSubject
         // item
         if (showInventoryFields)
         {
+            // Reverse acquisition routes are lazy: only build the index when the link is opened.
+            yield return this.AcquisitionField();
+
             // needed for
             foreach (ICustomField field in this.GetNeededForFields(obj))
                 yield return field.In(DetailGroup.Collection);

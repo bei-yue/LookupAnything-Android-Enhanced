@@ -5,7 +5,7 @@ namespace Pathoschild.Stardew.LookupAnything.Framework;
 // Stable keys for layout state, independent of translations and displayed labels.
 internal enum DetailGroup
 {
-    Auto, Pinned, Water, Available, Unmet, Seasonal, Uncertain, Status, Basics, Processing, Growth,
+    Auto, Pinned, Water, Available, Unmet, Seasonal, Uncertain, Status, Basics, Acquisition, Processing, Growth,
     Harvest, Habitat, Combat, Friendship, Owned, Uses, Recipes, Gifts, Schedule, Collection,
     Pond, Drops, Other, Raw
 }

@@ -556,3 +556,5 @@ Check(graphemes.Runs.Count==2 && graphemes.Runs[0].Text=="a\u0301","narrow layou
 Check(Pathoschild.Stardew.LookupAnything.Components.DetailText.Shorten(fakeFont,"很长的名字",30)=="很长…" && Pathoschild.Stardew.LookupAnything.Components.DetailText.Shorten(fakeFont,"",-1)=="","title truncation and tiny widths");
 WaterTests.Run(Check);
 Pathoschild.Stardew.LookupAnything.Framework.Lookups.Items.ItemSubject.TestProducts(Check);
+
+AcquisitionTests.Run(Check);

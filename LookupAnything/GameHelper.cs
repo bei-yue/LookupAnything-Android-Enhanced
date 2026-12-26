@@ -42,7 +42,7 @@ using SObject = StardewValley.Object;
 namespace Pathoschild.Stardew.LookupAnything;
 
 /// <summary>Provides utility methods for interacting with the game code.</summary>
-internal class GameHelper
+internal partial class GameHelper
 {
     /*********
     ** Fields
@@ -146,6 +146,8 @@ internal class GameHelper
     {
         this.Objects = new(() => this.ItemRepository.GetAll(onlyType: ItemRegistry.type_object).Where(p => p.Item is not Ring).ToArray());
         this.Recipes = new(() => this.GetAllRecipes(monitor).ToArray());
+        this.AcquisitionCache = null;
+        this.AcquisitionRecipeCache = null;
     }
 
     /****

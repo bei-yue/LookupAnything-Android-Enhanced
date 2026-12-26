@@ -1,0 +1,61 @@
+name: android.9 build and regression
+on:
+  push:
+    branches: ['xiaoduo/android9']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout mod
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Obtain same reference assemblies as android.8
+        uses: actions/checkout@v4
+        with:
+          repository: StardewModders/mod-reference-assemblies
+          ref: e07b4101bbcc3c73ae6d0f2d1a17c50f12210bb7
+          path: .references
+          persist-credentials: false
+      - name: Prepare reference directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .references/Mods .references/smapi-internal
+          if [ ! -f .references/smapi-internal/Newtonsoft.Json.dll ]; then
+            cp "$(find "$DOTNET_ROOT/sdk" -name Newtonsoft.Json.dll -print -quit)" .references/smapi-internal/Newtonsoft.Json.dll
+          fi
+          unzip -p '发版/LookupAnything-Android-Enhanced-1.55.0-android.8.zip' LookupAnything/LookupAnything.dll > "$RUNNER_TEMP/android8.dll"
+      - name: Build mod
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet build LookupAnything/LookupAnything.csproj -c Release -p:GamePath="$PWD/.references" -p:EnableModDeploy=false -p:EnableModZip=false 2>&1 | tee build.txt
+      - name: Simulated end-to-end regression and compare game API references
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet run --project TouchTests/TouchTests.csproj -c Release -- LookupAnything/bin/Release/LookupAnything.dll "$RUNNER_TEMP/android8.dll" 2>&1 | tee TouchTests/results.txt
+          grep -c '^PASS ' TouchTests/results.txt
+      - name: Build install and source ZIPs
+        run: python3 package.py
+      - name: Upload packages and verified logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: LookupAnything-Android-Enhanced-1.55.0-android.9
+          path: |
+            ../发版/LookupAnything-Android-Enhanced-1.55.0-android.9.zip
+            ../发版/LookupAnything-Android-Enhanced-1.55.0-android.9-Source.zip
+            ../发版/SHA256SUMS.txt
+            build.txt
+            TouchTests/results.txt
+          if-no-files-found: error
+          retention-days: 30
