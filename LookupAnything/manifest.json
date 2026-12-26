@@ -1,0 +1,12 @@
+﻿{
+    "Name": "Lookup Anything Android Enhanced",
+    "Author": "Pathoschild",
+    "Version": "%ProjectVersion%",
+    "MinimumApiVersion": "4.3.1",
+    "MinimumGameVersion": "1.6.15",
+    "Description": "Unofficial Android touch edition of Lookup Anything.",
+    "UniqueID": "Pathoschild.LookupAnything",
+    "EntryDll": "LookupAnything.dll",
+    "Dependencies": [ { "UniqueID": "spacechase0.GenericModConfigMenu", "IsRequired": false } ],
+    "UpdateKeys": [ "Nexus:541" ]
+}

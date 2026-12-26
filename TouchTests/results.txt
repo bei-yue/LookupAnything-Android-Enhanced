@@ -1,0 +1,196 @@
+PASS bag
+PASS upper
+PASS lower
+PASS selected item still in chest
+PASS mobile chest subclass and unnamed slot
+PASS mobile chest lower
+PASS SMAPI release fallback
+PASS inventory child belongs to chest
+PASS native scroll position wins over slot label
+PASS missing native release after drag does not transfer
+PASS shop offset
+PASS sell
+PASS recipe without inventory member
+PASS missing grid passes through
+PASS bundle
+PASS collection
+PASS achievement via real page
+PASS achievement uses UI point
+PASS social entry by character
+PASS skip bad social index
+PASS calendar day
+PASS profile
+PASS skills
+PASS worn hat via mobile members
+PASS extra pages opt-out
+PASS extra pages opt-out keeps bag
+PASS single
+PASS cancel changed stock
+PASS cancel menu switch
+PASS drag
+PASS hold
+PASS different slots
+PASS disable top
+PASS independent lower
+PASS shipping off
+PASS distance threshold
+PASS cancel stack change
+PASS held item bypass
+PASS menu switch off
+PASS repeat pair
+PASS default ignores map and joystick combo
+PASS lens arms on scaled UI
+PASS control masks when armed
+PASS moving
+PASS tool
+PASS drag rejected
+PASS long press rejected
+PASS two fingers
+PASS ignore early synthetic release
+PASS second finger arriving mid-tap
+PASS manual tap at original world coordinate and disarm
+PASS cooldown
+PASS persistent manual
+PASS cancel lens
+PASS far taps
+PASS different target
+PASS same target pair
+PASS third tap does not reopen
+PASS world category disabled
+PASS moving near toolbar
+PASS toolbar with simulated UI scale
+PASS menus only
+PASS world only
+PASS world only pair
+PASS all off
+PASS lens placement and size
+PASS drag enabled by default
+PASS preview retains grab offset without disk writes
+PASS long drag saves once without arming
+PASS slight movement still taps
+PASS drag clamps to top left and retains armed state
+PASS locked drag does not tap or move
+PASS locked lens still taps
+PASS scaled finger drag after suppressed SMAPI release
+PASS cursor cannot override captured finger
+PASS second finger cancels preview
+PASS touch release clamps bottom right and saves once
+PASS cancelled drag restores old position
+PASS position scales with viewport
+PASS lens hidden
+PASS desktop defaults preserved
+PASS no desktop CraftingPage.inventory reference in Release DLL
+PASS release assembly name
+PASS day 28 can still harvest
+PASS continuous summer and fall
+PASS winter to spring wraps
+PASS gap blocks later season
+PASS greenhouse has no deadline
+PASS all seasons
+PASS out of season seed
+PASS one day spare
+PASS two-day delay misses harvest
+PASS one delay costs one regrowth
+PASS ready on last day
+PASS stack at game unit price
+PASS stack total uses 64-bit arithmetic
+PASS small output chance retains decimals
+PASS tiny chance never shown as zero
+PASS near-certain chance not guaranteed
+PASS explicit zero
+PASS one fish cannot fill two slots
+PASS reassign flexible slot to leave named ingredient available
+PASS split stacks without reuse
+PASS unmatched stacks cannot make up shortage
+PASS no materials
+PASS planted phases exclude sentinel and no duplicate profession bonus
+PASS unplanted seed accounts for profession once
+PASS regrowth countdown
+PASS regrowth ready today
+PASS page size and Chinese labels
+PASS pagination requests redraw
+PASS second page no duplicates
+PASS partial last page
+PASS previous page
+PASS filter resets page offset
+PASS empty filter result
+PASS sample quality prices and stack display
+PASS unresolved recipe condition stays unknown
+PASS machine script never treated as craftable
+PASS unsupported ingredient stays unknown
+PASS ordinary known ingredients can be counted
+PASS pause enabled when setting absent
+PASS desktop time behavior unchanged
+PASS unobstructed map clock runs
+PASS ordinary menu under native rules
+PASS search pauses gate and clock
+PASS search to lookup stays paused
+PASS nested query stays paused
+PASS return to lookup stays paused
+PASS return to search stays paused
+PASS close final search restores map
+PASS direct map lookup pauses
+PASS single-player time query with optional argument
+PASS no accumulated clock ticks during long read
+PASS lookup replaced by normal chest uses native rules
+PASS existing pause stays active in detail
+PASS returning to paused chest never unpauses it
+PASS closing chest resumes without catch-up
+PASS replaced GMCM config takes effect without restart
+PASS disabled override for details
+PASS disabled override respects native pause
+PASS reenabling pause applies immediately
+PASS multiplayer and split-screen gate unchanged
+PASS multiplayer search clock unchanged
+PASS no world or title screen never pauses
+PASS no leftover pause after save change
+PASS manual mode ignores unarmed water taps
+PASS joystick mask applies to water
+PASS manual water works with raw tiles disabled
+PASS different water tiles cannot form a pair
+PASS matching water double tap works
+PASS water toggle disables water
+PASS water toggle does not enable ordinary tiles
+PASS raw tile opt-in retained
+PASS unrestricted or matching fish area
+PASS fish area mismatch or missing
+PASS bobber and player must both match
+PASS time window boundaries and after midnight
+PASS ordinary known fish conditions
+PASS unknown script does not pass
+PASS known failure takes precedence over unknown
+PASS other season classification
+PASS fish alternatives take best matching rule
+PASS mobile defaults on old config
+PASS current fish visible and other seasons folded
+PASS saved group preference wins
+PASS ignore stored fold when memory off
+PASS disable folding shows all groups
+PASS narrow screen, long label and long value stack
+PASS short text inline, custom renderer stacked
+PASS scroll thumb sizing
+PASS scroll track midpoint, bounds and zero travel
+PASS inertia decays after release
+PASS inertia stops
+PASS same touch target required
+PASS drag, inertia cancellation and hold do not open links
+PASS close chain disposes lookup and search but preserves chest instance
+PASS direct map close has no host
+PASS Chinese text wraps into measured lines
+PASS wrapped and adjacent links retain separate targets
+PASS only visible link fragments are hit targets
+PASS narrow layout preserves combining marks
+PASS title truncation and tiny widths
+PASS water snapshot uses tapped area without raw inspector
+PASS optional raw rows appended once
+PASS water page excludes non-fish, incorrect area, bobber or standing position
+PASS alternate seasons do not bypass current level requirement; deduplicated valid alternative
+PASS special script, depth and bait not promised
+PASS negated season, inactive quest and previously caught unique fish
+PASS dry weather and eligible fish first
+PASS reopening after rain updates status
+PASS end time exclusive with per-rule ignore flag
+PASS hidden uncaught fish show only deduplicated count
+PASS water page explains empty records
+PASS mine metadata matches floor
+PASS other mine floors excluded

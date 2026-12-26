@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../LookupAnything/Framework/Lookups/Tiles/WaterSubject.cs;../LookupAnything/Framework/Models/FishData/*.cs" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" />
+    <Compile Include="../LookupAnything/Components/DetailText.cs;../LookupAnything/Framework/FormattedText.cs;../LookupAnything/Framework/IFormattedText.cs" />
+    <Compile Include="../Common/DataParsers/CropDataParser.cs;../LookupAnything/Framework/Queries/QueryMath.cs;../LookupAnything/Framework/Queries/QueryPage.cs;../LookupAnything/Framework/Touch/*.cs;../LookupAnything/Framework/ModConfig.cs;../LookupAnything/Framework/SubjectType.cs" />
+  </ItemGroup>
+</Project>
