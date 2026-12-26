@@ -15,7 +15,7 @@ internal partial class ItemSubject
     private ICustomField AcquisitionField() => new LinkField(L("获取方式","Acquisition"),
         L("购买、种植、加工、掉落等 →","Shops, crops, processing, drops →"),
         () => new QueryPage(this.Name + " · " + L("获取方式","Acquisition"),
-            this.AcquisitionRows, L("仅显示能反查的数据；不会调用随机规则，不保证今天能取得。","Known data routes only. No random rolls or guarantee of availability.")))
+            this.AcquisitionRows, L("仅显示能反查的数据；不会模拟掉落，不保证今天能取得。","Known data routes only. No simulated drops or guarantee of availability.")))
         .In(DetailGroup.Acquisition);
 
     private IEnumerable<ICustomField> AcquisitionRows(QueryPage page)
@@ -91,12 +91,16 @@ internal partial class ItemSubject
             if (id==null) { unresolved=true; continue; }
             exact[id]=exact.GetValueOrDefault(id)+Math.Max(1,slot.Count);
         }
+        bool enough = true;
         foreach (var need in exact)
         {
             int count=this.AcquisitionBagCount(need.Key);
+            enough &= count >= need.Value;
             yield return this.AcquisitionItemLink(L("背包现有 / 需要","Bag / need"),need.Key,
                 this.AcquisitionItemName(need.Key)+$" · {count}/{need.Value}");
         }
+        if (!unresolved && exact.Count > 0)
+            yield return new GenericField(L("确切材料","Literal material check"),enough?L("背包中数量符合；仍需核对其余条件","Bag quantities pass; other checks remain"):L("背包材料不足；其他容器未计入","Bag quantities insufficient; other storage not counted"));
         if (unresolved)
             yield return new GenericField(L("其他材料","Other inputs"),L("分类、标签等复合条件请点材料明细核对。","Check category/tag-based inputs in recipe details."));
         foreach (var row in this.RecipeRows(recipe,parent))
@@ -169,9 +173,11 @@ internal partial class ItemSubject
         var check = AcquisitionIndex.CheckCalendar(s.Seasons,normalDate ?? s.Condition,Game1.currentSeason,Game1.dayOfMonth);
         if (check.SeasonPass==false || check.DayPass==false)
             return L("常规日历条件不符","Standard calendar mismatch");
-        if (check.Unknown || s.Candidate || s.Kind==AcquisitionKind.Shop)
+        if (check.Unknown || s.Candidate)
             return L("可能来源；条件或概率待核对","Possible; conditions or chance unchecked");
-        return L("已有来源记录；仍需准备","Listed route; preparation required");
+        if (check.SeasonPass==true || check.DayPass==true)
+            return L("已知日历条件符合；其余待核对","Known calendar checks pass; other checks remain");
+        return L("已有来源记录；仍需核对条件","Listed route; check remaining conditions");
     }
 
     private ICustomField AcquisitionLink(AcquisitionSource s)

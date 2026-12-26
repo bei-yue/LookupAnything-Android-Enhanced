@@ -2,7 +2,7 @@
 
 《星露谷物语》安卓触屏查询增强版，基于 Pathoschild 的 [Lookup Anything](https://github.com/Pathoschild/StardewMods/tree/f804f7135d3f7c3aa663be9f78187cee0fe2f997/LookupAnything) 开发。保留原版 UniqueID `Pathoschild.LookupAnything`。
 
-**android.9 获取方式增强候选版**  面向 Android 16、游戏 1.6.15.3 和安卓 SMAPI 4.3.2.5。上一已验证编译版本为 android.8，新增版本由本分支 CI 编译测试；安卓及 PC 游戏内表现待验证。
+**android.9 获取方式增强候选版**  面向 Android 16、游戏 1.6.15.3 和安卓 SMAPI 4.3.2.5。首轮 android.9 已成功编译并通过 246 项模拟及 DLL 检查（新增 30 项）；最终结果见本分支构建日志。安卓及 PC 游戏内表现待验证。
 
 ## android.9 获取方式增强版
 
@@ -18,7 +18,7 @@
 
 ## 安装和使用
 
-1. 退出游戏，备份原版配置并移除旧版。将所选版本安装 ZIP 解压至启动器的 Mods 目录（android.8 [已发布安装包](发版/LookupAnything-Android-Enhanced-1.55.0-android.8.zip)，android.9 从本分支成功构建的 Actions artifacts 获取）。只能安装一份同 ID 模组。
+1. 退出游戏，备份原版配置并移除旧版。将所选版本安装 ZIP 解压至启动器的 Mods 目录（android.8 [已发布安装包](发版/LookupAnything-Android-Enhanced-1.55.0-android.8.zip)，android.9 从本分支成功构建的 Actions artifacts 或 [安装包](发版/LookupAnything-Android-Enhanced-1.55.0-android.9.zip) 获取）。只能安装一份同 ID 模组。
 2. 在背包、储物箱上下栏、商店或快捷栏双击同一物品。地图默认使用手动模式，点亮放大镜后轻点目标或可钓鱼的水面。拖动放大镜可更改位置。
 3. 在详情页点目录定位分组，点返回逐层回退，点 × 回到来源菜单。安卓单人游戏默认在查询期间暂停时钟。
 
