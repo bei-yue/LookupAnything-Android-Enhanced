@@ -706,7 +706,7 @@ internal class DataParser
                                     exceptIngredients: null,
                                     outputQualifiedItemId: result.Item.QualifiedItemId,
                                     minOutput: outputItem.MinStack > 0 ? outputItem.MinStack : 1,
-                                    maxOutput: outputItem.MaxStack > 0 ? outputItem.MaxStack : null, // TODO: Calculate this better
+                                    maxOutput: outputItem.MaxStack > 0 ? Math.Max(Math.Max(1,outputItem.MinStack),outputItem.MaxStack) : null, // stack modifiers are separate
                                     quality: outputItem.Quality,
                                     outputChance: QueryMath.Share(outputRule.OutputItem.Count, itemQueryResults.Count),
                                     conditions: conditions?.ToArray()
@@ -716,7 +716,15 @@ internal class DataParser
                                     ShareResults = itemQueryResults.Count,
                                     UsesIngredientFlavor = outputItem.OutputMethod == null
                                         && outputItem.RandomItemId?.Count is not > 0
-                                        && FlavoredProducts.Supports(outputItem.ItemId, result.Item.QualifiedItemId)
+                                        && FlavoredProducts.Supports(outputItem.ItemId, result.Item.QualifiedItemId),
+                                    Processing = MachineProcessingInfo.Read(machineData,outputRule,outputItem,mainOutputItem,
+                                        fixedLiteral: outputItem.OutputMethod == null && outputItem.RandomItemId?.Count is not > 0
+                                            && outputItem.ItemId is string literal && !literal.Any(char.IsWhiteSpace)
+                                            && (literal==result.Item.QualifiedItemId || literal==result.Item.ItemId),
+                                        candidate: outputRule.OutputItem.Count > 1 || itemQueryResults.Count > 1
+                                            || outputItem.RandomItemId?.Count is > 0 || conditions?.Count is > 0,
+                                        secondary: !ReferenceEquals(outputItem,mainOutputItem),
+                                        additionalOutputs: allOutputItems.Length>1)
                                 }
                             );
                         }

@@ -558,3 +558,5 @@ WaterTests.Run(Check);
 Pathoschild.Stardew.LookupAnything.Framework.Lookups.Items.ItemSubject.TestProducts(Check);
 
 AcquisitionTests.Run(Check);
+
+ProcessingTests.Run(Check);

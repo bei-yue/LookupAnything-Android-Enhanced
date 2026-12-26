@@ -46,6 +46,8 @@ internal static class FlavoredProducts
             string? parent = product.GetPreservedItemId();
             if (parent != source.ItemId && parent != source.QualifiedItemId)
                 return null;
+            if (recipe.Processing?.CopyQuality == true)
+                product.Quality = source.Quality;
             if (recipe.Quality is 0 or 1 or 2 or 4)
                 product.Quality = recipe.Quality.Value;
             return product;
@@ -57,9 +59,9 @@ internal static class FlavoredProducts
         }
     }
 
-    internal static string Describe(SObject product)
+    internal static string Describe(SObject product, int? unitPrice = null)
     {
-        int price = product.sellToStorePrice();
+        int price = unitPrice ?? product.sellToStorePrice();
         return product.DisplayName + " · " + (price > 0
             ? L($"{price}g/件", $"{price}g each")
             : L("无可用售价", "No sale price"));

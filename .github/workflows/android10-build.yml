@@ -1,0 +1,104 @@
+name: android.10 build and regression
+on:
+  push:
+    branches: ['xiaoduo/android10']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout mod
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Obtain same reference assemblies as android.9
+        uses: actions/checkout@v4
+        with:
+          repository: StardewModders/mod-reference-assemblies
+          ref: e07b4101bbcc3c73ae6d0f2d1a17c50f12210bb7
+          path: .references
+          persist-credentials: false
+      - name: Prepare reference directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .references/Mods .references/smapi-internal
+          if [ ! -f .references/smapi-internal/Newtonsoft.Json.dll ]; then
+            cp "$(find "$DOTNET_ROOT/sdk" -name Newtonsoft.Json.dll -print -quit)" .references/smapi-internal/Newtonsoft.Json.dll
+          fi
+          unzip -p '发版/LookupAnything-Android-Enhanced-1.55.0-android.9.zip' LookupAnything/LookupAnything.dll > "$RUNNER_TEMP/android9.dll"
+      - name: Build mod
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet build LookupAnything/LookupAnything.csproj -c Release -p:GamePath="$PWD/.references" -p:EnableModDeploy=false -p:EnableModZip=false 2>&1 | tee build.txt
+      - name: Simulated end-to-end regression and compare game API references
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet run --project TouchTests/TouchTests.csproj -c Release -- LookupAnything/bin/Release/LookupAnything.dll "$RUNNER_TEMP/android9.dll" 2>&1 | tee TouchTests/results.txt
+          grep -c '^PASS ' TouchTests/results.txt
+      - name: Build install and source ZIPs
+        run: python3 package.py
+      - name: Stage packages within checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build-output
+          cp ../发版/LookupAnything-Android-Enhanced-1.55.0-android.10*.zip build-output/
+          cp ../发版/SHA256SUMS.txt build-output/
+          cat build-output/SHA256SUMS.txt
+      - name: Upload packages and verified logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: LookupAnything-Android-Enhanced-1.55.0-android.10
+          path: |
+            build-output/LookupAnything-Android-Enhanced-1.55.0-android.10.zip
+            build-output/LookupAnything-Android-Enhanced-1.55.0-android.10-Source.zip
+            build-output/SHA256SUMS.txt
+            build.txt
+            TouchTests/results.txt
+          if-no-files-found: error
+          retention-days: 30
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/xiaoduo/android10'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout verified source revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download successful build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: LookupAnything-Android-Enhanced-1.55.0-android.10
+          path: _publish
+      - name: Publish verified packages to isolated branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd _publish/build-output && sha256sum -c SHA256SUMS.txt)
+          cp _publish/build-output/LookupAnything-Android-Enhanced-1.55.0-android.10*.zip 发版/
+          cp _publish/build.txt build.txt
+          cp _publish/TouchTests/results.txt TouchTests/results.txt
+          grep -v 'android\.10' 发版/SHA256SUMS.txt > "$RUNNER_TEMP/sums.txt" || true
+          cat _publish/build-output/SHA256SUMS.txt >> "$RUNNER_TEMP/sums.txt"
+          cp "$RUNNER_TEMP/sums.txt" 发版/SHA256SUMS.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f 发版/LookupAnything-Android-Enhanced-1.55.0-android.10*.zip 发版/SHA256SUMS.txt build.txt TouchTests/results.txt
+          if ! git diff --cached --quiet; then
+            git commit -m 'Package verified android.10 install and source archives'
+            git push origin HEAD:refs/heads/xiaoduo/android10
+          fi

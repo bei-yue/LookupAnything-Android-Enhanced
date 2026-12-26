@@ -58,6 +58,9 @@ internal class RecipeModel
     /// <summary>Whether the machine recipe has a supported input-dependent flavor query.</summary>
     internal bool UsesIngredientFlavor { get; init; }
 
+    /// <summary>Timing and quote limitations captured from the matching machine rule.</summary>
+    internal MachineProcessingInfo? Processing { get; init; }
+
     /// <summary>The ingredients which can't be used in this recipe (typically exceptions for a category ingredient).</summary>
     public RecipeIngredientModel[] ExceptIngredients { get; }
 
@@ -193,6 +196,7 @@ internal class RecipeModel
         this.ShareGroups = other.ShareGroups;
         this.ShareResults = other.ShareResults;
         this.UsesIngredientFlavor = other.UsesIngredientFlavor;
+        this.Processing = other.Processing;
     }
 
     /// <summary>Parse the ingredients for a recipe.</summary>

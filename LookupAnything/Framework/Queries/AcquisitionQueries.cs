@@ -55,7 +55,7 @@ internal partial class ItemSubject
             if (!this.VisibleRecipe(recipe) || recipe.Type == RecipeType.BuildingBlueprint) continue;
             if (flavoredTarget && (parent == null || !recipe.UsesIngredientFlavor || FlavoredProducts.TryCreate(recipe,parent) is not { } output
                 || output.QualifiedItemId != this.Target.QualifiedItemId)) continue;
-            string signature = $"{recipe.DisplayType}:{recipe.Key}:{recipe.MachineId}:{recipe.MinOutput}:{recipe.MaxOutput}:{recipe.OutputChance}:"
+            string signature = $"{recipe.DisplayType}:{recipe.Key}:{recipe.MachineId}:{recipe.MinOutput}:{recipe.MaxOutput}:{recipe.OutputChance}:{recipe.Processing?.Signature}:"
                 + string.Join(";",recipe.Ingredients.Select(i=>Requirement(i))) + ":" + string.Join(";",recipe.Conditions);
             if (!seen.Add(signature)) continue;
             string kind = recipe.Type switch
