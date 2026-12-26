@@ -199,10 +199,13 @@ PASS ingredient query preserves wine and jelly
 PASS fixed, predefined flavor and unknown outputs stay generic
 PASS deduplicated strawberry product rows with unit prices
 PASS dried fruit shows batch requirement separately
+PASS strawberry wine and jam use 1600-minute days
+PASS dehydrator batch 5 to 1 uses one daily cycle
 PASS all product links carry the selected fruit and normal output quality
 PASS gold stack and source price unchanged
 PASS same cached recipe rebinds for each fruit
 PASS profession-adjusted fixture prices used once
+PASS profession-adjusted daily rates only once
 PASS hidden recipes and fixed outputs excluded
 PASS ingredient exceptions and secondary ingredients excluded
 PASS no primary input produces no quote
@@ -214,7 +217,21 @@ PASS recipe list retains product name and price
 PASS recipe delta uses normal finished goods and actual input quality
 PASS recipe output opens a flavored entity
 PASS unbound machine recipe does not guess the price
+PASS recipe detail matches item summary duration and daily gross
+PASS net of main input clearly distinguished
+PASS unbound flavor has time but never guesses daily gross
+PASS dynamic time preserves sample price and no false rate
+PASS days zero wins and no divide by zero
+PASS short processing normalized to fractional machine day
+PASS distinct duration alternatives retained, duplicate collapsed
+PASS variable batch size is a rate range
+PASS random candidate not incorrectly weighted
+PASS unknown pricing cannot promise daily gross
+PASS known literal output with two products uses unit price times batch count
+PASS copy-quality applies to sample only
+PASS dehydrator gross not divided by five; main input delta uses five
 PASS same machine lists stock-specific product prices
+PASS machine inventory comparison includes input-specific rates
 PASS shop literal price and listed stock
 PASS shop season is retained, no random alternative
 PASS random stock recorded only as candidate
@@ -245,3 +262,44 @@ PASS annual date rollover from spring 15
 PASS festival day current
 PASS complex and random conditions not executed or guaranteed
 PASS acquisition group expanded by default
+PASS read machine rule minutes at 1600 per machine day
+PASS preserves jar crosses two nights
+PASS explicit days override minutes; next-morning dehydrator cycle
+PASS two-day morning rule wins over competing minutes
+PASS explicit zero days takes precedence and is instant
+PASS unset -1 fields are immediate, not a division
+PASS zero minutes never divided
+PASS negative malformed duration unavailable
+PASS missing API fields unknown rather than instant
+PASS half-day minute denominator
+PASS short duration not rounded to one day
+PASS overnight-only short rule waits for next morning in 06:00 model
+PASS overnight-only long rule uses next eligible morning
+PASS time modifiers retain base but no unverified actual duration
+PASS conditional machine pause not treated as continuous
+PASS custom callback can override duration, price or batch
+PASS recalculated product price and yield uncertain
+PASS price modifiers not applied to sample
+PASS copy-price may override fixed output value
+PASS stack modifiers invalidate fixed batch quote
+PASS quality modifications invalidate price quote
+PASS simple copy-quality supported using actual input quality
+PASS conflicting quality policy not guessed
+PASS fixed item with custom preserve not a plain sale sample
+PASS conditional overnight discard flagged
+PASS wine gross 360/6.25 and main-input delta
+PASS jam 290/2.5
+PASS dehydrator five input unit costs, one batch price
+PASS artisan dehydrated price from game sample
+PASS two outputs multiply unit price before division
+PASS range is not expected or weighted value
+PASS invalid quantity bounds no rate
+PASS unsellable or negative sample not priced
+PASS unknown and instant no fake rate
+PASS dynamic price or yield blocks gross calculation
+PASS attached bonus output not independent machine throughput
+PASS candidate conditional rate if this output occurs, not expected income
+PASS negative opportunity-cost delta retained
+PASS unverified input price suppresses only auxiliary delta
+PASS huge batch uses decimal without 32-bit overflow
+PASS compact invariant daily-money formatting
