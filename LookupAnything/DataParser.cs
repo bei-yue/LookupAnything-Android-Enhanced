@@ -710,7 +710,14 @@ internal class DataParser
                                     quality: outputItem.Quality,
                                     outputChance: QueryMath.Share(outputRule.OutputItem.Count, itemQueryResults.Count),
                                     conditions: conditions?.ToArray()
-                                ) { ShareGroups = outputRule.OutputItem.Count, ShareResults = itemQueryResults.Count }
+                                )
+                                {
+                                    ShareGroups = outputRule.OutputItem.Count,
+                                    ShareResults = itemQueryResults.Count,
+                                    UsesIngredientFlavor = outputItem.OutputMethod == null
+                                        && outputItem.RandomItemId?.Count is not > 0
+                                        && FlavoredProducts.Supports(outputItem.ItemId, result.Item.QualifiedItemId)
+                                }
                             );
                         }
                     }

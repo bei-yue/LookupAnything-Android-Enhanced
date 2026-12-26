@@ -325,6 +325,8 @@ internal partial class ItemSubject : BaseSubject
 
             if (recipes.Length > 0)
             {
+                foreach (var preview in this.ProcessingPrices(recipes, item))
+                    yield return preview.In(DetailGroup.Processing);
                 var field = new ItemRecipesField(this.GameHelper, this.Codex, I18n.Item_Recipes(), item, recipes, this.ShowUnknownRecipes, this.ShowInvalidRecipes, materials: this.Materials);
                 if (recipes.Any(this.VisibleRecipe))
                     yield return new LinkField(I18n.Item_Recipes(), QueryPage.L("配方、材料与概率依据", "Recipes, materials and odds"),

@@ -55,6 +55,9 @@ internal class RecipeModel
     public int? ShareGroups { get; init; }
     public int ShareResults { get; init; }
 
+    /// <summary>Whether the machine recipe has a supported input-dependent flavor query.</summary>
+    internal bool UsesIngredientFlavor { get; init; }
+
     /// <summary>The ingredients which can't be used in this recipe (typically exceptions for a category ingredient).</summary>
     public RecipeIngredientModel[] ExceptIngredients { get; }
 
@@ -189,6 +192,7 @@ internal class RecipeModel
     {
         this.ShareGroups = other.ShareGroups;
         this.ShareResults = other.ShareResults;
+        this.UsesIngredientFlavor = other.UsesIngredientFlavor;
     }
 
     /// <summary>Parse the ingredients for a recipe.</summary>
@@ -243,7 +247,7 @@ internal class RecipeModel
 
         try
         {
-            return this.Item(ingredient);
+            return FlavoredProducts.TryCreate(this, ingredient) ?? this.Item(ingredient);
         }
         catch
         {

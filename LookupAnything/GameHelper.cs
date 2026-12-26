@@ -485,7 +485,10 @@ internal class GameHelper
     {
         return this
             .GetRecipes()
-            .Where(recipe => this.AreEquivalent(item, recipe.TryCreateItem(item), flavorSpecific: false));
+            // Reverse lookup compares output IDs only. Don't treat the result as its own ingredient.
+            .Where(recipe => recipe.UsesIngredientFlavor
+                ? recipe.OutputQualifiedItemId == item.QualifiedItemId
+                : this.AreEquivalent(item, recipe.TryCreateItem(item), flavorSpecific: false));
     }
 
     /// <summary>Get the recipes for a given machine.</summary>

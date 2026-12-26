@@ -71,8 +71,8 @@ namespace StardewValley.Objects { public class Furniture : Item {} }
 namespace StardewValley
 {
     public partial class GameLocation {}
-    public class Item { public string DisplayName = ""; public int Stack = 1, Quality; }
-    public class Object : Item { public class Flag { public bool Value; } public Flag bigCraftable = new(); }
+    public partial class Item { public string DisplayName = ""; public int Stack = 1, Quality; }
+    public partial class Object : Item { public class Flag { public bool Value; } public Flag bigCraftable = new(); }
     public class CraftingRecipe { public Item createItem() => new(); }
     public class Bundle { public List<(string id,int stack,int quality)> ingredients = []; }
     public static partial class ItemRegistry { public static Item Create(string id, int count=1) => new(); }
@@ -266,6 +266,7 @@ namespace Pathoschild.Stardew.LookupAnything.Framework.Fields
     internal class LinkField(string label, string text, Func<Lookups.ISubject?> open) : GenericField(label, text)
     {
         public void Tap() => open();
+        public Lookups.ISubject? Open() => open();
     }
 }
 

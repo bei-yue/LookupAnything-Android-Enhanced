@@ -75,7 +75,7 @@ namespace StardewValley
 }
 namespace Pathoschild.Stardew.LookupAnything.Framework
 {
-    internal class GameHelper
+    internal partial class GameHelper
     {
         public GameHelper Metadata => this;
         public GameHelper DataParser => this;
@@ -87,7 +87,7 @@ namespace Pathoschild.Stardew.LookupAnything.Framework
             CustomFishSpawnRules.GetValueOrDefault(data.QualifiedItemId) ??
             new(data,[],[new(600,900)],data.QualifiedItemId=="rain" ? FishSpawnWeather.Rainy : FishSpawnWeather.Both,0,false,false);
     }
-    internal static class I18n
+    internal static partial class I18n
     {
         public static string Stringify(StardewModdingAPI.Utilities.SDate input) => input.ToString();
         public static string Item_UncaughtFish(int count) => count.ToString();
@@ -97,14 +97,15 @@ namespace Pathoschild.Stardew.LookupAnything.Framework
         public static string Item_FishSpawnRules_WeatherRainy() => "rainy";
     }
 }
-namespace Pathoschild.Stardew.LookupAnything.Framework.Lookups { internal class ISubjectRegistry {} }
+namespace Pathoschild.Stardew.LookupAnything.Framework.Lookups { internal partial class ISubjectRegistry {} }
 namespace Pathoschild.Stardew.LookupAnything.Framework.Fields
 {
     internal class ItemIconField : GenericField
     {
         public readonly string Id;
+        public readonly Item Target;
         public ItemIconField(GameHelper helper,string label, Item sample, ISubjectRegistry registry,string description)
-            :base(label,description) { Id=sample.DisplayName; }
+            :base(label,description) { Id=sample.DisplayName; Target=sample; }
     }
     internal static class FishSpawnRulesField
     {

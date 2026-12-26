@@ -103,6 +103,7 @@ PASS reassign flexible slot to leave named ingredient available
 PASS split stacks without reuse
 PASS unmatched stacks cannot make up shortage
 PASS no materials
+New game API references by name vs android.7: none
 PASS planted phases exclude sentinel and no duplicate profession bonus
 PASS unplanted seed accounts for profession once
 PASS regrowth countdown
@@ -194,3 +195,23 @@ PASS hidden uncaught fish show only deduplicated count
 PASS water page explains empty records
 PASS mine metadata matches floor
 PASS other mine floors excluded
+PASS ingredient query preserves wine and jelly
+PASS fixed, predefined flavor and unknown outputs stay generic
+PASS deduplicated strawberry product rows with unit prices
+PASS dried fruit shows batch requirement separately
+PASS all product links carry the selected fruit and normal output quality
+PASS gold stack and source price unchanged
+PASS same cached recipe rebinds for each fruit
+PASS profession-adjusted fixture prices used once
+PASS hidden recipes and fixed outputs excluded
+PASS ingredient exceptions and secondary ingredients excluded
+PASS no primary input produces no quote
+PASS factory failure or mismatched parent cannot display a false quote
+PASS explicit output quality touches only the sample
+PASS conditional recipes flagged
+PASS juice, pickle, dried mushroom factory dispatch
+PASS recipe list retains product name and price
+PASS recipe delta uses normal finished goods and actual input quality
+PASS recipe output opens a flavored entity
+PASS unbound machine recipe does not guess the price
+PASS same machine lists stock-specific product prices
