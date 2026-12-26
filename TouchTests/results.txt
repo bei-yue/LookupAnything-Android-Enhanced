@@ -103,7 +103,7 @@ PASS reassign flexible slot to leave named ingredient available
 PASS split stacks without reuse
 PASS unmatched stacks cannot make up shortage
 PASS no materials
-New game API references by name vs android.7: none
+New game API references by name: 
 PASS planted phases exclude sentinel and no duplicate profession bonus
 PASS unplanted seed accounts for profession once
 PASS regrowth countdown
@@ -215,3 +215,33 @@ PASS recipe delta uses normal finished goods and actual input quality
 PASS recipe output opens a flavored entity
 PASS unbound machine recipe does not guess the price
 PASS same machine lists stock-specific product prices
+PASS shop literal price and listed stock
+PASS shop season is retained, no random alternative
+PASS random stock recorded only as candidate
+PASS random overrides fixed ID; recipes and zero-stock entries excluded
+PASS barter and unspecified purchase price
+PASS unknown IDs skipped
+PASS duplicate shop rows deduplicated
+PASS strawberry reverse crop, sentinel excluded
+PASS mod crop loaded from runtime data
+PASS qualified IDs do not collide
+PASS animal yield not guaranteed today
+PASS deluxe requirements retained
+PASS forage chance and season retained
+PASS fishing area candidate
+PASS artifact spot source
+PASS fruit tree and sapling source
+PASS tap item and processing interval
+PASS zero-chance drop excluded
+PASS pond fish and minimum population
+PASS explicit geode reward candidate
+PASS object artifact chance reverse lookup
+PASS monster candidate, quantity and condition
+PASS one unavailable asset leaves previous sources intact
+PASS no data is not a guaranteed impossibility
+PASS known crop season
+PASS ordinary season mismatch
+PASS annual date rollover from spring 15
+PASS festival day current
+PASS complex and random conditions not executed or guaranteed
+PASS acquisition group expanded by default

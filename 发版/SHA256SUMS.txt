@@ -1,2 +1,4 @@
 499e5d3007529ce73849219f694b926e164abe6a94ccbd1248e51042c488e21e  LookupAnything-Android-Enhanced-1.55.0-android.7.zip
 52a1db4ccb5e3f3ba1560553d9fe73a11f6d25a2e652b71ed40c34da154132a5  LookupAnything-Android-Enhanced-1.55.0-android.8.zip
+cf3ba43fa6bca84e4cd0c34acd654d85654630b40d84514387239f45e12cb54b LookupAnything-Android-Enhanced-1.55.0-android.9.zip
+be1f1ad77bfb65f59fb70601cf127795165e318ea776588af60d80bdc20c9911 LookupAnything-Android-Enhanced-1.55.0-android.9-Source.zip
